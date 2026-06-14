@@ -1,0 +1,22 @@
+{
+  "name": "fodase-plus-plus",
+  "version": "0.2.0",
+  "description": "Uma linguagem de programação esotérica, caótica e agressiva baseada em JS.",
+  "main": "interpretador.js",
+  "bin": {
+    "fodase": "./interpretador.js"
+  },
+  "scripts": {
+    "test": "node testes_v0dot2.js"
+  },
+  "keywords": [
+    "fodase",
+    "language",
+    "esoteric",
+    "compiler",
+    "cli"
+  ],
+  "author": "yuri",
+  "license": "MIT",
+  "dependencies": {}
+}
