@@ -18,5 +18,7 @@
   ],
   "author": "yuri",
   "license": "MIT",
-  "dependencies": {}
+  "dependencies": {
+    "magic-string": "^0.30.21"
+  }
 }

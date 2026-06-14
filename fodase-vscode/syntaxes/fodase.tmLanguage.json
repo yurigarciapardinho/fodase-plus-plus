@@ -1,0 +1,117 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "Fodase++",
+  "patterns": [
+    {
+      "include": "#comments"
+    },
+    {
+      "include": "#strings"
+    },
+    {
+      "include": "#keywords"
+    },
+    {
+      "include": "#constants"
+    },
+    {
+      "include": "#functions"
+    },
+    {
+      "include": "#numbers"
+    }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        {
+          "name": "comment.line.double-slash.fodase",
+          "match": "//.*$"
+        },
+        {
+          "name": "comment.block.fodase",
+          "begin": "/\\*",
+          "end": "\\*/"
+        }
+      ]
+    },
+    "strings": {
+      "patterns": [
+        {
+          "name": "string.quoted.double.fodase",
+          "begin": "\"",
+          "end": "\"",
+          "patterns": [
+            {
+              "name": "constant.character.escape.fodase",
+              "match": "\\\\."
+            }
+          ]
+        },
+        {
+          "name": "string.quoted.single.fodase",
+          "begin": "'",
+          "end": "'",
+          "patterns": [
+            {
+              "name": "constant.character.escape.fodase",
+              "match": "\\\\."
+            }
+          ]
+        },
+        {
+          "name": "string.interpolated.fodase",
+          "begin": "`",
+          "end": "`",
+          "patterns": [
+            {
+              "name": "constant.character.escape.fodase",
+              "match": "\\\\."
+            },
+            {
+              "name": "punctuation.section.embedded.fodase",
+              "match": "\\$\\{.*?\\}"
+            }
+          ]
+        }
+      ]
+    },
+    "keywords": {
+      "patterns": [
+        {
+          "name": "keyword.control.fodase",
+          "match": "\\b(sePa|senaoFodaSe|giraEssaMerdaEnquanto|tentaAi|seDerMerdaFodaSe|retornaSaporra)\\b"
+        },
+        {
+          "name": "storage.type.fodase",
+          "match": "\\b(daneSe|imutavelSqn|vamoNessa)\\b"
+        }
+      ]
+    },
+    "constants": {
+      "patterns": [
+        {
+          "name": "constant.language.fodase",
+          "match": "\\b(vdd|ko|nulo)\\b"
+        }
+      ]
+    },
+    "functions": {
+      "patterns": [
+        {
+          "name": "support.function.fodase",
+          "match": "\\b(gritaNaTela|raizQuadrada|senoRad|cossenoRad|tangenteRad|potencia|exp|logNatural|randomSeguro|matrizCriar|matrizMultiplica|matrizTransposta|crudConecta|crudCria|crudLe|crudAtualiza|crudDeleta|vetorNovo|vetorPush|vetorPop|vetorItera|parseJson|geraJson|buscaElemento|trocaTexto|injetaHtml|escutaEvento)\\b"
+        }
+      ]
+    },
+    "numbers": {
+      "patterns": [
+        {
+          "name": "constant.numeric.fodase",
+          "match": "\\b\\d+(\\.\\d+)?\\b"
+        }
+      ]
+    }
+  },
+  "scopeName": "source.fodase"
+}

@@ -1,0 +1,42 @@
+{
+  "Condicional sePa": {
+    "prefix": "sepa",
+    "body": [
+      "sePa (${1:condicao}) {",
+      "\t$2",
+      "} senaoFodaSe {",
+      "\t$3",
+      "}"
+    ],
+    "description": "Estrutura condicional completa do Fodase++"
+  },
+  "Funcao vamoNessa": {
+    "prefix": "vam",
+    "body": [
+      "vamoNessa ${1:nomeDaFuncao}(${2:args}) {",
+      "\t$3",
+      "}"
+    ],
+    "description": "Criação de função"
+  },
+  "Try Catch tentaAi": {
+    "prefix": "try",
+    "body": [
+      "tentaAi {",
+      "\t$1",
+      "} seDerMerdaFodaSe (${2:erro}) {",
+      "\t$3",
+      "}"
+    ],
+    "description": "Tratamento de exceções"
+  },
+  "While giraEssaMerda": {
+    "prefix": "while",
+    "body": [
+      "giraEssaMerdaEnquanto (${1:condicao}) {",
+      "\t$2",
+      "}"
+    ],
+    "description": "Loop dinâmico"
+  }
+}

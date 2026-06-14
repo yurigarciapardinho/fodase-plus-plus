@@ -1,0 +1,81 @@
+{
+  "name": "fodase-vscode",
+  "displayName": "Fodase++ Language Support",
+  "description": "Suporte oficial e Colorização para Fodase++",
+  "version": "0.2.0",
+  "publisher": "yuri",
+  "engines": {
+    "vscode": "^1.74.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Snippets"
+  ],
+  "icon": "icon.png",
+  "main": "./src/extension.js",
+  "contributes": {
+    "languages": [
+      {
+        "id": "fodase",
+        "aliases": [
+          "Fodase++",
+          "fodase"
+        ],
+        "extensions": [
+          ".fodase"
+        ],
+        "configuration": "./language-configuration.json",
+        "icon": {
+          "light": "icon.png",
+          "dark": "icon.png"
+        }
+      }
+    ],
+    "grammars": [
+      {
+        "language": "fodase",
+        "scopeName": "source.fodase",
+        "path": "./syntaxes/fodase.tmLanguage.json"
+      }
+    ],
+    "snippets": [
+      {
+        "language": "fodase",
+        "path": "./snippets/fodase.code-snippets"
+      }
+    ],
+    "commands": [
+      {
+        "command": "fodase.runFile",
+        "title": "Fodase++: Run Current File",
+        "icon": "$(play)"
+      },
+      {
+        "command": "fodase.debugFile",
+        "title": "Fodase++: Debug Current File",
+        "icon": "$(debug-alt)"
+      }
+    ],
+    "menus": {
+      "editor/title/run": [
+        {
+          "command": "fodase.runFile",
+          "when": "resourceExtname == .fodase",
+          "group": "navigation@1"
+        },
+        {
+          "command": "fodase.debugFile",
+          "when": "resourceExtname == .fodase",
+          "group": "navigation@2"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.74.0",
+    "@vscode/vsce": "^2.15.0"
+  }
+}

@@ -4,6 +4,7 @@ const fs = require('fs')
 const path = require('path')
 const vm = require('vm')
 const crypto = require('crypto')
+const MagicString = require('magic-string')
 
 let tabela = [];
 try {
@@ -23,28 +24,39 @@ try {
   process.exit(1);
 }
 
-function traduzir(codigo) {
-  let traduzido = codigo;
-  const mascaras = [];
+function traduzir(codigo, filename = 'script.fodase', generateMap = false) {
+  const s = new MagicString(codigo);
   
-  const maskRegex = /(".*?"|'.*?'|\/\/.*|\/\*[\s\S]*?\*\/)/g;
+  const lexemaMap = {};
+  for (const t of tabela) lexemaMap[t.lexema] = t.js;
+  const keywords = Object.keys(lexemaMap).join('|');
   
-  traduzido = traduzido.replace(maskRegex, (match) => {
-    const id = `__FODASE_MASK_${mascaras.length}__`;
-    mascaras.push(match);
-    return id;
+  // Captura strings/comentários (grupo 1) ou keywords (grupo 2)
+  const regex = new RegExp(`(".*?"|'.*?'|\\/\\/.*|\\/\\*[\\s\\S]*?\\*\\/)|\\b(${keywords})\\b`, 'g');
+  
+  let match;
+  while ((match = regex.exec(codigo)) !== null) {
+    if (match[2]) {
+      const lexema = match[2];
+      s.overwrite(match.index, match.index + lexema.length, lexemaMap[lexema]);
+    }
+  }
+
+  const traduzido = s.toString();
+  if (!generateMap) {
+    return { codigo: traduzido };
+  }
+
+  const map = s.generateMap({
+    source: path.resolve(filename),
+    includeContent: true,
+    hires: true
   });
-
-  for (const token of tabela) {
-    const regex = new RegExp(`\\b${token.lexema}\\b`, 'g');
-    traduzido = traduzido.replace(regex, token.js);
-  }
-
-  for (let i = 0; i < mascaras.length; i++) {
-    traduzido = traduzido.replace(`__FODASE_MASK_${i}__`, mascaras[i]);
-  }
-
-  return traduzido;
+  
+  return {
+    codigo: traduzido,
+    map: map.toUrl()
+  };
 }
 
 function mediaPonderada(valores, pesos) {
@@ -68,13 +80,21 @@ function jsonStringifyCircular(obj) {
   });
 }
 
-function interpretar(codigo) {
+function interpretar(codigo, filepath) {
   if (/;/.test(codigo)) {
     console.error('PONTO E VIRGULA DETECTADO NA PORRA DO CODIGO')
     return null
   }
   
-  const js = traduzir(codigo)
+  const isDebug = process.argv.includes('--debug');
+  const filename = filepath ? filepath : 'fodase++';
+  
+  const { codigo: js, map } = traduzir(codigo, filename, isDebug);
+  
+  let finalJs = js;
+  if (isDebug && map) {
+    finalJs += `\n//# sourceMappingURL=${map}`;
+  }
   
   const contexto = {
     mathTurbo: {
@@ -131,7 +151,7 @@ function interpretar(codigo) {
     Array: Array
   }
   
-  const script = new vm.Script(js, { filename: 'fodase++' })
+  const script = new vm.Script(finalJs, { filename: filename })
   const contextoVm = vm.createContext(contexto)
   
   vm.runInContext(`
@@ -150,12 +170,12 @@ function interpretar(codigo) {
 
 if (require.main === module) {
   const caminho = process.argv[2]
-  if (!caminho) {
+  if (!caminho || caminho.startsWith('--')) {
     console.error('Informe o arquivo FodaSe++ para executar')
     process.exit(1)
   }
   const conteudo = fs.readFileSync(caminho, 'utf8')
-  interpretar(conteudo)
+  interpretar(conteudo, caminho)
 }
 
 module.exports = { interpretar, traduzir }
