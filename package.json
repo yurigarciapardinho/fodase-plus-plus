@@ -4,7 +4,7 @@
   "description": "Uma linguagem de programação esotérica, caótica e agressiva baseada em JS.",
   "main": "interpretador.js",
   "bin": {
-    "fodase": "./interpretador.js"
+    "fodase": "interpretador.js"
   },
   "scripts": {
     "test": "node testes_v0dot2.js"
